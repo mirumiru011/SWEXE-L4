@@ -7,12 +7,10 @@ class TopController < ApplicationController
     end
   end
   
-  def login
-    if params[:uid] == "kindai" && params[:pass] == "sanriko"
-      session[:login_uid] = params[:uid]
-      redirect_to top_main_path
-    else
-        render "error", status: 422
-    end
+  if BCrypt::Password.new(user.pass) == params[:pass]
+    session[:login_uid] = user.uid
+    redirect_to top_main_url 
+  else
+   render "error", status: :unprocessable_entity
   end
 end
