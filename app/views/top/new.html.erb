@@ -1,7 +1,9 @@
 <h1>新規ユーザー登録</h1>
 
 <% if flash[:alert] %>
-  <p style="color: red;"><%= flash[:alert] %></p>
+  <div style="color: red; white-space: pre-wrap; margin-bottom: 1em;">
+    <%= flash[:alert] %>
+  </div>
 <% end %>
 
 <%= form_with url: '/top/create', method: :post, local: true do |f| %>
