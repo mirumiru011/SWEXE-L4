@@ -38,8 +38,15 @@ class TopController < ApplicationController
       return
     end
     encrypted_pass = BCrypt::Password.create(pass)
+    if uid.blank? || pass.blank?
+    　error_message = ""
+      error_message += "・ユーザーIDを入力してください\n" if uid.blank?
+      error_message += "・パスワードを入力してください" if pass.blank?
+      flash.now[:alert] = error_message
+      render "new", status: :unprocessable_entity
+      return
+    end
     user = User.new(uid: uid, pass: encrypted_pass)
-    
     if user.save
       redirect_to root_path, notice: "ユーザーID「#{uid}」の登録が完了しました。ログインしてください。"
     else
