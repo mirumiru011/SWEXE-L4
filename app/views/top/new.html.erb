@@ -1,0 +1,21 @@
+<h1>新規ユーザー登録</h1>
+
+<% if flash[:alert] %>
+  <p style="color: red;"><%= flash[:alert] %></p>
+<% end %>
+
+<%= form_with url: '/top/create', method: :post, local: true do |f| %>
+  <div>
+    <%= f.label :uid, 'ユーザーID' %><br>
+    <%= f.text_field :uid %>
+  </div>
+  <div>
+    <%= f.label :pass, 'パスワード' %><br>
+    <%= f.password_field :pass %>
+  </div>
+  <div>
+    <%= f.submit '登録' %>
+  </div>
+<% end %>
+
+<p><%= link_to 'ログイン画面に戻る', root_path %></p>
